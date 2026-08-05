@@ -38,7 +38,9 @@ class _GalleryPageState extends State<GalleryPage> {
   @override
   void initState() {
     super.initState();
-    _recoverLostImages();
+    if (Platform.isAndroid) {
+      _recoverLostImages();
+    }
   }
 
   Future<void> _recoverLostImages() async {
